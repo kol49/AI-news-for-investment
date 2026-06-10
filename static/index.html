@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI News Market Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div>
+          <h1>Market News Agent</h1>
+          <p class="muted">Финансы, политика, акции и криптовалюты</p>
+        </div>
+        <div class="controls">
+          <button id="refreshBtn" class="primary" type="button">Refresh</button>
+          <div class="segmented" role="tablist" aria-label="Category filter">
+            <button class="active" data-category="" type="button">All</button>
+            <button data-category="finance" type="button">Finance</button>
+            <button data-category="politics" type="button">Politics</button>
+          </div>
+        </div>
+        <section class="panel">
+          <h2>Sources</h2>
+          <textarea id="sourcesEditor" spellcheck="false"></textarea>
+          <button id="saveSourcesBtn" type="button">Save Sources</button>
+        </section>
+      </aside>
+
+      <section class="feed">
+        <header class="feedHeader">
+          <div>
+            <h2>Актуальные новости</h2>
+            <p id="status" class="muted">Готов к обновлению</p>
+          </div>
+          <button id="doctorBtn" type="button">Status</button>
+        </header>
+        <div id="articles" class="articles"></div>
+      </section>
+    </main>
+
+    <template id="articleTemplate">
+      <article class="article">
+        <header>
+          <div>
+            <span class="badge"></span>
+            <span class="source"></span>
+          </div>
+          <a class="title" target="_blank" rel="noreferrer"></a>
+        </header>
+        <p class="summary"></p>
+        <div class="metrics">
+          <span class="impact"></span>
+          <span class="relevance"></span>
+          <span class="sentiment"></span>
+          <span class="assets"></span>
+        </div>
+        <section class="analysis">
+          <h3>Тезис</h3>
+          <p class="thesis"></p>
+          <h3>Прогноз</h3>
+          <p class="forecast"></p>
+        </section>
+        <section class="analogs"></section>
+        <form class="feedback">
+          <button name="vote" value="1" type="submit" title="Нравится">Like</button>
+          <button name="vote" value="-1" type="submit" title="Не нравится">Dislike</button>
+          <input name="note" type="text" placeholder="Что нравится или не нравится?">
+        </form>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
